@@ -198,7 +198,9 @@ class Kit:
             self._fmt(s, size=h["size"], bold=T["headings"]["bold"], before=h["space_before"],
                       after=h["space_after"], line=T["headings"]["line_spacing"], keep_next=True)
             s.paragraph_format.keep_together = True
-            s.paragraph_format.page_break_before = bool(lvl == 1 and T["headings"]["chapter_new_page"])
+            # 每章另起一页靠章前的分页符实现，样式本身不带「段前分页」：
+            # 两种做法在页首留白上的排版结果不同，这里与既有成品保持同一种
+            s.paragraph_format.page_break_before = False
 
         self._fmt(self._para_style("body"), size=body["size"], align=AL.JUSTIFY, before=body["space_before"],
                   after=body["space_after"], first_chars=body["first_line_chars"])
@@ -521,9 +523,12 @@ class Kit:
                 p.alignment = align
             self.rich(p, ln, size)
 
-    def _new_table(self, cols):
+    def _new_table(self, cols, header_row=True):
+        """header_row 为假时不套「规范表格」样式：那个样式会给第一行加灰底与加粗，
+        封面信息表没有表头行，只有左列是灰底。"""
         t = self.doc.add_table(rows=0, cols=cols)
-        t.style = self.doc.styles[TABLE_STYLE[0]]
+        if header_row:
+            t.style = self.doc.styles[TABLE_STYLE[0]]
         self._borders(t)
         return t
 
@@ -572,7 +577,7 @@ class Kit:
         values = dict(zip(cv["info_labels"], (
             "%s %s（%s）" % (meta["system_short"], meta["title"], meta["category"]), meta["version"],
             meta["doc_class"], meta["client"], meta["vendor"], meta["date"])))
-        t = self._new_table(2)
+        t = self._new_table(2, header_row=False)
         for label in cv["info_labels"]:
             cells = t.add_row().cells
             self._cell(cells[0], label, "cover_cell", fill=self.T["colors"]["table_header_fill"])
@@ -635,8 +640,7 @@ class Kit:
             uf = OxmlElement("w:updateFields")
             uf.set(qn("w:val"), "true")
             insert_ordered(self.doc.settings.element, uf, SETTINGS_AFTER_UPDATE_FIELDS)
-        if not self.T["headings"]["chapter_new_page"]:
-            self.page_break()
+        self.page_break()
 
     def save(self, path):
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)

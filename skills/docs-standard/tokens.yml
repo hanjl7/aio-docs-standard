@@ -35,7 +35,7 @@ body:
 headings:                    # 宋体加粗，黑色；编号写进标题文字
   bold: true
   line_spacing: 1.5
-  chapter_new_page: true     # 一级标题另起一页
+  chapter_new_page: true     # 每章另起一页：生成时在章前插分页符
   levels:
     1: {size: 16, space_before: 18, space_after: 12}
     2: {size: 14, space_before: 12, space_after: 8}

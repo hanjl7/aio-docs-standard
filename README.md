@@ -78,6 +78,8 @@ cd ../.. && uv run --with pytest --with python-docx --with pyyaml --with pymupdf
 
 测试会核对三件事：生成的文档能通过校验，校验脚本抓得出各类偏差，规范附录里的数值与 `tokens.yml` 一致。
 
+每次发布改动都要把 `.claude-plugin/plugin.json` 里的 `version` 加一。已经装了插件的人停在缓存的旧版本上，版本号变了才会更新。
+
 ## 说明
 
 - 仓库里的 PDF 与预览图是在 macOS 上用 LibreOffice 导出的，中文用的是同类的宋体字形。版式以 Word 文件在装有宋体的电脑上的显示为准。

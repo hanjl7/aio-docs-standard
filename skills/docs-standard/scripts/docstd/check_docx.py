@@ -357,12 +357,19 @@ class Checker:
                 if not info[label]:
                     self.err("封面", "信息表的「%s」没有填" % label)
             self.table_borders(self.cover_table, "封面信息表")
-            for row in self.cover_table.rows:
-                if self.cell_fill(row.cells[0], self.cover_table, False) != self.T["colors"]["table_header_fill"]:
-                    self.err("封面信息表", "左列标签格用浅灰底 %s" % self.T["colors"]["table_header_fill"])
+            fill = self.T["colors"]["table_header_fill"]
+            style_bold = self._style_first_row_bold(self.cover_table)
+            for ri, row in enumerate(self.cover_table.rows):
+                # 信息表没有表头行：只有左列灰底，全表不加粗（套了带表头格式的表格样式会把第一行整行染灰加粗）
+                if self.cell_fill(row.cells[0], self.cover_table, ri == 0) != fill:
+                    self.err("封面信息表", "左列标签格用浅灰底 %s" % fill)
+                if self.cell_fill(row.cells[1], self.cover_table, ri == 0) not in (None, "FFFFFF"):
+                    self.err("封面信息表", "信息表只有左列是灰底，右列内容格不加底色")
+                if ri == 0 and style_bold:
+                    self.err("封面信息表", "信息表的文字不加粗：不要给它套带表头格式的表格样式")
                 for cell in row.cells:
                     for p in cell.paragraphs:
-                        self.check_runs(p, "封面信息表", cv["info_size"], what="封面信息表文字")
+                        self.check_runs(p, "封面信息表", cv["info_size"], bold=False, what="封面信息表文字")
 
         # 居中四行：系统名、文档名、类别、版本
         head = paras[:paras.index(find("修订记录"))] if find("修订记录") in paras else paras
@@ -448,6 +455,20 @@ class Checker:
         except (KeyError, AttributeError):
             return None
 
+    @staticmethod
+    def _first_row_on(tbl):
+        """表格是否启用了样式里的「标题行」格式（tblLook 的 firstRow）。"""
+        look = tbl._tbl.tblPr.find(qn("w:tblLook"))
+        if look is None:
+            return False
+        flag = look.get(qn("w:firstRow"))
+        if flag is not None:
+            return flag in ("1", "true")
+        try:
+            return bool(int(look.get(qn("w:val")) or "0", 16) & 0x0020)
+        except ValueError:
+            return False
+
     def table_borders(self, tbl, where):
         tb = self.T["table"]
         borders = tbl._tbl.tblPr.find(qn("w:tblBorders"))
@@ -469,7 +490,7 @@ class Checker:
         if s is not None and (s.get(qn("w:fill")) or "auto").lower() != "auto":
             return s.get(qn("w:fill")).upper()
         st = self._table_style_el(tbl)
-        if first_row and st is not None:
+        if first_row and st is not None and self._first_row_on(tbl):
             for cond in st.findall(qn("w:tblStylePr")):
                 if cond.get(qn("w:type")) == "firstRow":
                     s = cond.find(qn("w:tcPr") + "/" + qn("w:shd"))
@@ -479,7 +500,7 @@ class Checker:
 
     def _style_first_row_bold(self, tbl):
         st = self._table_style_el(tbl)
-        if st is None:
+        if st is None or not self._first_row_on(tbl):
             return False
         for cond in st.findall(qn("w:tblStylePr")):
             if cond.get(qn("w:type")) == "firstRow":

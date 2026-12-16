@@ -137,6 +137,10 @@ def _mutate_figure_number(doc):
     _heading(doc, "图2-1  整体业务架构图").runs[0].text = "图1-1  整体业务架构图"
 
 
+def _mutate_cover_table_style(doc):
+    doc.tables[0].style = doc.styles["规范表格"]   # 带表头格式的样式会把信息表第一行整行染灰加粗
+
+
 def _mutate_red_text(doc):
     from docx.shared import RGBColor
     p = next(p for p in doc.paragraphs if p.text.startswith("设备巡检平台（以下简称"))
@@ -156,6 +160,7 @@ def _mutate_red_text(doc):
     (_mutate_cover_version, "封面版本号 V9.9 与信息表里的 V0.2 不一致"),
     (_mutate_figure_number, "图号应为 图2-1"),
     (_mutate_red_text, "正文应为黑色"),
+    (_mutate_cover_table_style, "信息表只有左列是灰底"),
 ])
 def test_checker_reports_deviation(example_docx, tmp_path, mutate, expected):
     doc = Document(example_docx)

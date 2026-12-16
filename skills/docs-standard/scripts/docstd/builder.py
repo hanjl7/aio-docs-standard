@@ -128,6 +128,8 @@ def _assemble(src, refs, meta, tokens, base, entries, numbered):
         d = blk.data
         if blk.kind == "heading":
             n += 1
+            if d["level"] == 1 and n > 1 and tokens["headings"]["chapter_new_page"]:
+                kit.page_break()
             kit.heading(d["level"], _heading_label(blk), anchor="_TocS%04d" % n)
         elif blk.kind == "para":
             kit.body(R(d["text"]))

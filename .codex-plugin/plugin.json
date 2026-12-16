@@ -1,6 +1,6 @@
 {
   "name": "aio-docs-standard",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "软件项目交付文档格式规范：按统一版式编写、生成、校验需求规格说明书、架构与设计说明书等交付文档，附 Word 模板。",
   "author": {
     "name": "aio-docs-standard"

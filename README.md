@@ -72,12 +72,36 @@ codex plugin add aio-docs-standard@aio-docs-standard
 
 **直接当技能用**
 
-把 `skills/docs-standard/` 整个目录复制到工具的技能目录下即可，适用于任何认 `SKILL.md` 的工具：
+把 `skills/docs-standard/` 整个目录复制到工具的技能目录下，适用于任何认 `SKILL.md` 的工具。装完新开一个对话。
 
-- Claude Code：个人级放 `~/.claude/skills/docs-standard/`，只给某个项目用放项目里的 `.claude/skills/docs-standard/`。
-- Codex：放 `~/.codex/skills/docs-standard/`。
+```bash
+git clone https://github.com/hanjl7/aio-docs-standard.git
+# Claude Code，个人级；只给某个项目用就复制到项目里的 .claude/skills/docs-standard
+cp -R aio-docs-standard/skills/docs-standard ~/.claude/skills/docs-standard
+# Codex
+cp -R aio-docs-standard/skills/docs-standard ~/.codex/skills/docs-standard
+```
 
-装好后直接说「按规范出一份需求规格说明书」「把这份 Markdown 导出成 Word」「检查这份 Word 的格式」，助手会调用技能 `docs-standard`，按规范写稿并跑生成与校验脚本。
+技能和插件装一种就够，两种都装会出现两个同名技能。
+
+### 怎么调用
+
+| 工具 | 点名调用 | 例子 |
+|---|---|---|
+| Claude Code，当技能装 | `/docs-standard` | `/docs-standard 把 docs/设计说明书.md 导出成 Word` |
+| Claude Code，当插件装 | `/aio-docs-standard:docs-standard` | 同上，前面多一段插件名 |
+| Codex | `$docs-standard` | `用 $docs-standard 检查这份 Word 的格式` |
+
+Codex 里技能用 `$` 点名，斜杠命令 `/skills` 用来查看已装的技能。
+
+不点名也行，直接说要做什么，助手会自己调用这个技能：
+
+- 「按规范写一份 xx 系统的需求规格说明书，依据是这几份材料」
+- 「把这份 Markdown 按规范导出成 Word 和 PDF」
+- 「检查这份 Word 的格式合不合规范」
+- 「给我一份 Word 模板」
+
+每个项目第一次用时，助手会问系统名称、项目代号、委托方、实施方，存成项目配置，以后不再问。内容要改时改 Markdown 源稿再重新生成，生成出来的 Word 不手改。校验结果里的「错误」必须改，「提示」逐条确认。
 
 ## 项目配置
 

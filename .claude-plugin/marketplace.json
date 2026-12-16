@@ -1,0 +1,15 @@
+{
+  "name": "aio-docs-standard",
+  "description": "软件项目交付文档格式规范及配套工具",
+  "owner": {
+    "name": "aio-docs-standard"
+  },
+  "plugins": [
+    {
+      "name": "aio-docs-standard",
+      "source": "./",
+      "description": "按统一版式编写、生成、校验软件项目交付文档，附 Word 模板。",
+      "category": "documentation"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# 规范自身生成 Word 版时用的项目配置。
+system: 软件项目交付文档
+system_short: 软件项目交付文档
+project_code: AIO
+client: 适用于各项目
+vendor: ""
+category: 规范类
+secrecy: 公开
+forbidden_words: []

@@ -1,0 +1,119 @@
+# 交付文档版式参数。
+# 生成脚本、Word 模板、校验脚本都读这一份；要改版式只改这里，再重新生成模板与文档。
+# 长度单位 cm，字号与段间距单位磅，颜色为十六进制 RGB。
+standard_version: "1.0"
+
+page:                       # A4 纵向
+  width_cm: 21.0
+  height_cm: 29.7
+  margin_top_cm: 2.54
+  margin_bottom_cm: 2.54
+  margin_left_cm: 2.5
+  margin_right_cm: 2.5
+  header_distance_cm: 1.5
+  footer_distance_cm: 1.5
+
+fonts:
+  east_asia: 宋体
+  latin: Times New Roman
+  mono: Courier New
+
+colors:
+  text: "000000"
+  secrecy: "C00000"          # 只用于封面密级一行
+  table_header_fill: "E7E6E6"
+  table_border: "000000"
+  shade_fill: "F2F2F2"       # 提示框与代码块的底色
+
+body:
+  size: 12                   # 小四
+  line_spacing: 1.5
+  space_before: 2
+  space_after: 4
+  first_line_chars: 2
+
+headings:                    # 宋体加粗，黑色；编号写进标题文字
+  bold: true
+  line_spacing: 1.5
+  chapter_new_page: true     # 一级标题另起一页
+  levels:
+    1: {size: 16, space_before: 18, space_after: 12}
+    2: {size: 14, space_before: 12, space_after: 8}
+    3: {size: 13, space_before: 10, space_after: 4}
+
+cover:
+  doc_no: {size: 10.5, space_after: 2}
+  secrecy: {size: 10.5, space_after: 2}
+  system: {size: 26, space_before: 90, space_after: 18}
+  title: {size: 22, space_after: 12}
+  category: {size: 14, space_after: 30}
+  version: {size: 18, space_after: 60}
+  info_labels: [文档名称, 文档版本, 文档类别, 委托方, 实施方, 编制日期]
+  info_widths_cm: [3.09, 12.74]
+  info_size: 12
+  info_line_spacing: 1.25
+  info_cell_space: 3
+
+front_title:                 # 「修订记录」「目  录」两个前置标题，不进目录
+  size: 16
+  space_before: 18
+  space_after: 12
+
+revisions:
+  title: 修订记录
+  header: [版本, 日期, 修订人, 修订内容]
+  widths_cm: [2.0, 2.8, 2.4, 8.8]
+  caption: 文档修订记录
+  statuses: [正式发布, 草稿, 正在修改]
+  status_size: 10
+  status_space_before: 6
+
+toc:
+  title: "目  录"
+  size: 10.5
+  line_spacing: 1.25
+  indent_cm: [0, 0.39, 0.78]
+  level1_space_before: 6
+  level1_space_after: 3
+
+header_footer:
+  size: 10.5                 # 五号
+  rule_pt: 0.75              # 页眉下边线
+  header_space_after: 2
+
+table:
+  size: 10.5                 # 五号
+  line_spacing: 1.25
+  cell_space: 1
+  border_pt: 0.5
+  caption_size: 10.5
+  caption_space_before: 4
+  caption_space_after: 8
+
+figure:
+  space_before: 6
+  max_height_cm: 21.0
+  assumed_dpi: 150           # 图片没写宽度时按这个分辨率折算，超过版心宽按版心宽
+
+note:
+  labels: [说明, 注意]
+  size: 10.5
+  space_before: 3
+  space_after: 5
+  indent_left_cm: 0.85
+  indent_right_cm: 0.2
+
+list:
+  space_before: 1
+  space_after: 2
+  indent_left_cm: 1.6
+  level_step_cm: 0.6
+  bullet_hang_cm: 0.5
+  step_hang_cm: 0.75
+  bullet_char: "•"
+
+code:
+  size: 9                    # 小五
+  indent_left_cm: 0.2
+  indent_right_cm: 0.2
+  block_space: 4             # 代码块首行段前、末行段后

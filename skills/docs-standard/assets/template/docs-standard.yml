@@ -1,0 +1,9 @@
+# 模板自身用的项目配置：生成「交付文档模板.docx」时读它。
+system: 示例系统名称
+system_short: 示例系统
+project_code: DEMO
+client: 委托单位名称
+vendor: 实施单位名称
+category: 软件类
+secrecy: 内部资料  请勿外传
+forbidden_words: []

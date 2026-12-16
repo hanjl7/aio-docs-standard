@@ -12,11 +12,12 @@
 
 | 内容 | 位置 | 给谁用 |
 |---|---|---|
-| 规范正文 | [Markdown](skills/docs-standard/spec/交付文档格式规范.md)、[Word](skills/docs-standard/spec/AIO_格式规范_V1.0.docx)、[PDF](skills/docs-standard/spec/AIO_格式规范_V1.0.pdf) | 所有写文档、审文档的人 |
+| 规范正文 | [Markdown](skills/docs-standard/spec/交付文档格式规范.md)、[Word](skills/docs-standard/spec/AIO_格式规范_V1.1.docx)、[PDF](skills/docs-standard/spec/AIO_格式规范_V1.1.pdf) | 所有写文档、审文档的人 |
 | Word 模板 | [交付文档模板.docx](skills/docs-standard/assets/交付文档模板.docx) | 在 Word 里手工写文档的人 |
 | 样式参数 | [tokens.yml](skills/docs-standard/tokens.yml) | 版式数值的唯一来源，脚本与模板都读它 |
 | 生成脚本 | [build_docx.py](skills/docs-standard/scripts/build_docx.py) | 把 Markdown 源稿排成规范版式的 Word 与 PDF |
 | 校验脚本 | [check.py](skills/docs-standard/scripts/check.py) | 检查 Word 成品或 Markdown 源稿是否符合规范 |
+| 文档类型档案 | [doctypes/](skills/docs-standard/doctypes) | 五类文档各自的出稿时间、读者、内容来源、写法与核对办法 |
 | 示例 | [examples/](skills/docs-standard/examples) | 一份完整的源稿、项目配置、配图与生成结果 |
 | 技能说明 | [SKILL.md](skills/docs-standard/SKILL.md) | 让 Claude Code、Codex 等编码助手按规范写稿、生成与检查 |
 
@@ -126,7 +127,7 @@ cd ../.. && uv run --with pytest --with python-docx --with pyyaml --with pymupdf
 
 - 仓库里的 PDF 与预览图是在 macOS 上用 LibreOffice 导出的，中文用的是同类的宋体字形。版式以 Word 文件在装有宋体的电脑上的显示为准。
 - 校验脚本只查格式，不判断内容对错。
-- 规范当前版本 V1.0。
+- 规范当前版本 V1.1。
 
 ## 许可
 

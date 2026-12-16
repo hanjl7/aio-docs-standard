@@ -301,3 +301,18 @@ def test_claude_and_codex_manifests_agree():
     for market in (load(".claude-plugin", "marketplace.json"), load(".agents", "plugins", "marketplace.json")):
         assert [p["name"] for p in market["plugins"]] == [claude["name"]]
     assert os.path.isfile(os.path.join(ROOT, codex["skills"].strip("./"), "docs-standard", "SKILL.md"))
+
+
+# ---------------------------------------------------------------------- 文档类型档案
+
+def test_doctype_profiles_point_at_real_spec_sections():
+    import re
+    with open(os.path.join(SKILL, "SKILL.md"), encoding="utf-8") as f:
+        listed = re.findall(r"`(doctypes/\w+\.md)`", f.read())
+    assert len(listed) == 5
+    sections = {b.data["number"] for b in check_source(SPEC).blocks if b.kind == "heading"}
+    for rel in listed:
+        with open(os.path.join(SKILL, rel), encoding="utf-8") as f:
+            cited = re.findall(r"规范 (\d+\.\d+) 节", f.read())
+        assert cited, rel                       # 每份档案都要指到规范里的骨架
+        assert set(cited) <= sections, (rel, cited)

@@ -20,7 +20,9 @@ description: 按《软件项目交付文档格式规范》编写、生成、检�
 | Word 模板 | `assets/交付文档模板.docx` | 有人要在 Word 里手工写 |
 | 示例 | `examples/` | 想看一份完整源稿与项目配置长什么样 |
 
-脚本用 `uv run` 执行，依赖写在脚本头里，会自动装。没有 uv 时先 `pip install python-docx pyyaml pymupdf` 再用 `python` 执行。目录页码回填、PDF 与页面图片需要本机装有 LibreOffice（`soffice` 命令），没装时 Word 照常生成，目录页码留给 Word 打开时更新。
+脚本用 `uv run` 执行，依赖写在脚本头里，会自动装。没有 uv 时先 `pip install python-docx pyyaml pymupdf` 再用 `python` 执行。
+
+脚本第一次运行要联网下载依赖，并要写 uv 的缓存目录，这个目录在工作目录之外。在带沙箱的环境里（比如 Codex 的默认设置）这一步会被拦下，报错里有 `Operation not permitted` 或解析不了域名。遇到时向用户申请放行这条命令后重试，不要换别的办法绕过。目录页码回填、PDF 与页面图片需要本机装有 LibreOffice（`soffice` 命令），没装时 Word 照常生成，目录页码留给 Word 打开时更新。
 
 ## 先分清要做哪件事
 
@@ -43,15 +45,15 @@ description: 按《软件项目交付文档格式规范》编写、生成、检�
    - 图先画好并导出成 PNG（规范第 4 章），源稿里不放 mermaid。
 4. **查源稿。** 写的过程中随时跑，改到没有错误：
    ```bash
-   uv run <技能目录>/scripts/check.py 源稿.md --word
+   uv run "<技能目录>/scripts/check.py" 源稿.md --word
    ```
 5. **生成。** 成品文件名由脚本按「项目代号_文档名_V版本.docx」起，不要手工改名：
    ```bash
-   uv run <技能目录>/scripts/build_docx.py 源稿.md --pdf --png /tmp/pages
+   uv run "<技能目录>/scripts/build_docx.py" 源稿.md --pdf --png /tmp/pages
    ```
 6. **查成品。** 错误须为 0，提示逐条看过：
    ```bash
-   uv run <技能目录>/scripts/check.py 成品.docx
+   uv run "<技能目录>/scripts/check.py" 成品.docx
    ```
 7. **看版面。** 读几张页面图片：封面、目录、带表格的页、带图的页。重点看有没有孤零零的标题、被挤到下一页的图、太窄而折成很多行的列。列宽不合适时在表格上一行加 `<!-- widths: … -->`，图太大或太小时加 `<!-- width: … -->`，改完重新生成。
 
@@ -62,13 +64,13 @@ description: 按《软件项目交付文档格式规范》编写、生成、检�
 写法同上，区别只有三点：表题可以不写，可以用 mermaid 代码块，校验时不加 `--word`。
 
 ```bash
-uv run <技能目录>/scripts/check.py 文档.md
+uv run "<技能目录>/scripts/check.py" 文档.md
 ```
 
 ## 三、检查或整改已有的 Word
 
 ```bash
-uv run <技能目录>/scripts/check.py 文档.docx
+uv run "<技能目录>/scripts/check.py" 文档.docx
 ```
 
 逐条读结果。同一类问题会合并成一条并写明处数。整改的办法按来源分：

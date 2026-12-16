@@ -68,7 +68,7 @@ codex plugin marketplace add hanjl7/aio-docs-standard
 codex plugin add aio-docs-standard@aio-docs-standard
 ```
 
-装好后新开一个对话才会生效。
+装好后新开一个对话才会生效。Codex 默认在沙箱里执行命令，脚本第一次运行要联网下载依赖并写缓存，会被沙箱拦下，按提示批准后重试即可。
 
 **直接当技能用**
 

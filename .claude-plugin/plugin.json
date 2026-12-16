@@ -1,12 +1,18 @@
 {
   "name": "aio-docs-standard",
   "description": "软件项目交付文档格式规范：按统一版式编写、生成、校验需求规格说明书、架构与设计说明书等交付文档，附 Word 模板。",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "aio-docs-standard"
   },
   "homepage": "https://github.com/hanjl7/aio-docs-standard",
   "repository": "https://github.com/hanjl7/aio-docs-standard",
   "license": "MIT",
-  "keywords": ["docs", "docx", "markdown", "word-template", "documentation-standard"]
+  "keywords": [
+    "docs",
+    "docx",
+    "markdown",
+    "word-template",
+    "documentation-standard"
+  ]
 }

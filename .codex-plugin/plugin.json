@@ -1,0 +1,27 @@
+{
+  "name": "aio-docs-standard",
+  "version": "1.1.0",
+  "description": "软件项目交付文档格式规范：按统一版式编写、生成、校验需求规格说明书、架构与设计说明书等交付文档，附 Word 模板。",
+  "author": {
+    "name": "aio-docs-standard"
+  },
+  "homepage": "https://github.com/hanjl7/aio-docs-standard",
+  "repository": "https://github.com/hanjl7/aio-docs-standard",
+  "license": "MIT",
+  "keywords": ["docs", "docx", "markdown", "word-template", "documentation-standard"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "交付文档格式规范",
+    "shortDescription": "按统一版式编写、生成、校验交付文档",
+    "longDescription": "按《软件项目交付文档格式规范》编写需求规格说明书、系统架构设计说明书、详细设计说明书、测试报告等交付文档：Markdown 源稿生成规范版式的 Word 与 PDF，校验已有文档是否合规，附 Word 模板。",
+    "developerName": "aio-docs-standard",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/hanjl7/aio-docs-standard",
+    "defaultPrompt": [
+      "按规范出一份需求规格说明书",
+      "把这份 Markdown 导出成规范版式的 Word",
+      "检查这份 Word 的格式是否符合规范"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # aio-docs-standard
 
-软件项目交付文档的格式规范，以及让规范落地的三样工具：Word 模板、生成脚本、校验脚本。
+软件项目交付文档的格式规范，以及让规范落地的三样工具：Word 模板、生成脚本、校验脚本。可以直接读、直接用脚本，也可以装进 Claude Code 或 Codex 当技能用。
 
 需求规格说明书、系统架构设计说明书、详细设计说明书、测试报告这类要交付或归档的文档，按这一套来写，封面、修订记录、目录、页眉页脚、标题编号、表格和图的样子就都一致。委托方与实施方可以共用同一套规范。
 
@@ -18,7 +18,7 @@
 | 生成脚本 | [build_docx.py](skills/docs-standard/scripts/build_docx.py) | 把 Markdown 源稿排成规范版式的 Word 与 PDF |
 | 校验脚本 | [check.py](skills/docs-standard/scripts/check.py) | 检查 Word 成品或 Markdown 源稿是否符合规范 |
 | 示例 | [examples/](skills/docs-standard/examples) | 一份完整的源稿、项目配置、配图与生成结果 |
-| Claude Code 技能 | [SKILL.md](skills/docs-standard/SKILL.md) | 让 Claude 按规范写稿、生成与检查 |
+| 技能说明 | [SKILL.md](skills/docs-standard/SKILL.md) | 让 Claude Code、Codex 等编码助手按规范写稿、生成与检查 |
 
 规范的 Word 版就是用这套工具从 Markdown 生成的，可以直接当作成品样张看。
 
@@ -48,18 +48,36 @@ uv run scripts/check.py /tmp/out/DEMO_需求规格说明书_V0.2.docx
 
 源稿的写法见规范第 3 章，最快的办法是照着 [示例源稿](skills/docs-standard/examples/需求规格说明书.md) 改。
 
-### 作为 Claude Code 插件
+### 给 Claude Code、Codex 等编码助手用
 
-在 Claude Code 里执行：
+本体是一个技能目录 [skills/docs-standard/](skills/docs-standard)（一份 `SKILL.md` 加规范、脚本、模板），不依赖哪一家工具。仓库另外带了 Claude Code 与 Codex 两套插件清单，三种装法任选其一。
 
+**Claude Code 插件**
+
+```bash
+claude plugin marketplace add hanjl7/aio-docs-standard
+claude plugin install aio-docs-standard@aio-docs-standard
 ```
-/plugin marketplace add hanjl7/aio-docs-standard
-/plugin install aio-docs-standard@aio-docs-standard
+
+在 Claude Code 会话里对应的是 `/plugin marketplace add hanjl7/aio-docs-standard` 与 `/plugin install aio-docs-standard@aio-docs-standard`。
+
+**Codex 插件**
+
+```bash
+codex plugin marketplace add hanjl7/aio-docs-standard
+codex plugin add aio-docs-standard@aio-docs-standard
 ```
 
-装好后直接说「按规范出一份需求规格说明书」「把这份 Markdown 导出成 Word」「检查这份 Word 的格式」，Claude 会调用技能 `docs-standard`，按规范写稿并跑生成与校验脚本。
+装好后新开一个对话才会生效。
 
-只想在单个项目里用，也可以把 `skills/docs-standard/` 整个目录复制到项目的 `.claude/skills/` 下。
+**直接当技能用**
+
+把 `skills/docs-standard/` 整个目录复制到工具的技能目录下即可，适用于任何认 `SKILL.md` 的工具：
+
+- Claude Code：个人级放 `~/.claude/skills/docs-standard/`，只给某个项目用放项目里的 `.claude/skills/docs-standard/`。
+- Codex：放 `~/.codex/skills/docs-standard/`。
+
+装好后直接说「按规范出一份需求规格说明书」「把这份 Markdown 导出成 Word」「检查这份 Word 的格式」，助手会调用技能 `docs-standard`，按规范写稿并跑生成与校验脚本。
 
 ## 项目配置
 
@@ -78,7 +96,7 @@ cd ../.. && uv run --with pytest --with python-docx --with pyyaml --with pymupdf
 
 测试会核对三件事：生成的文档能通过校验，校验脚本抓得出各类偏差，规范附录里的数值与 `tokens.yml` 一致。
 
-每次发布改动都要把 `.claude-plugin/plugin.json` 里的 `version` 加一。已经装了插件的人停在缓存的旧版本上，版本号变了才会更新。
+每次发布改动都要把 `.claude-plugin/plugin.json` 与 `.codex-plugin/plugin.json` 里的 `version` 一起加一。已经装了插件的人停在缓存的旧版本上，版本号变了才会更新。
 
 ## 说明
 

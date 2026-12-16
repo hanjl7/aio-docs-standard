@@ -1,0 +1,4 @@
+interface:
+  display_name: "交付文档格式规范"
+  short_description: "按统一版式编写、生成、校验交付文档"
+  default_prompt: "用 $docs-standard 按规范写一份需求规格说明书，生成 Word 并校验。"

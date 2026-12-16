@@ -284,3 +284,20 @@ def test_font_substitution_leaves_body_text_alone(example_docx, tmp_path):
     assert "正文用小四号宋体" in body          # 正文里提到的字体名不动
     assert 'w:eastAsia="Songti SC"' in styles  # 字体属性换掉
     assert 'w:eastAsia="宋体"' not in styles
+
+
+# ---------------------------------------------------------------------- 两套插件清单
+
+def test_claude_and_codex_manifests_agree():
+    import json
+
+    def load(*parts):
+        with open(os.path.join(ROOT, *parts), encoding="utf-8") as f:
+            return json.load(f)
+
+    claude, codex = load(".claude-plugin", "plugin.json"), load(".codex-plugin", "plugin.json")
+    assert claude["name"] == codex["name"]
+    assert claude["version"] == codex["version"]      # 版本不同步，其中一边的用户就停在旧版
+    for market in (load(".claude-plugin", "marketplace.json"), load(".agents", "plugins", "marketplace.json")):
+        assert [p["name"] for p in market["plugins"]] == [claude["name"]]
+    assert os.path.isfile(os.path.join(ROOT, codex["skills"].strip("./"), "docs-standard", "SKILL.md"))

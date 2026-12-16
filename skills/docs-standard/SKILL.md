@@ -9,14 +9,16 @@ description: 按《软件项目交付文档格式规范》编写、生成、检�
 
 ## 资源
 
+下面的路径都相对**技能目录**，也就是这份 SKILL.md 所在的目录。执行脚本前先把 `<技能目录>` 换成它的绝对路径：在 Claude Code 里它是 `${CLAUDE_SKILL_DIR}`，在 Codex 等其他工具里取你读到这份文件的那个目录。
+
 | 资源 | 路径 | 什么时候读 |
 |---|---|---|
-| 规范正文 | `${CLAUDE_SKILL_DIR}/spec/交付文档格式规范.md` | 写稿前读第 3 章（Markdown 写法）和第 7 章里对应文档类型的章节骨架；排版细节查第 2 章；编号与命名查第 5 章 |
-| 样式参数 | `${CLAUDE_SKILL_DIR}/tokens.yml` | 需要确切数值时 |
-| 生成脚本 | `${CLAUDE_SKILL_DIR}/scripts/build_docx.py` | Markdown 源稿生成 Word、PDF、页面图片 |
-| 校验脚本 | `${CLAUDE_SKILL_DIR}/scripts/check.py` | 检查 `.md` 源稿与 `.docx` 成品 |
-| Word 模板 | `${CLAUDE_SKILL_DIR}/assets/交付文档模板.docx` | 有人要在 Word 里手工写 |
-| 示例 | `${CLAUDE_SKILL_DIR}/examples/` | 想看一份完整源稿与项目配置长什么样 |
+| 规范正文 | `spec/交付文档格式规范.md` | 写稿前读第 3 章（Markdown 写法）和第 7 章里对应文档类型的章节骨架；排版细节查第 2 章；编号与命名查第 5 章 |
+| 样式参数 | `tokens.yml` | 需要确切数值时 |
+| 生成脚本 | `scripts/build_docx.py` | Markdown 源稿生成 Word、PDF、页面图片 |
+| 校验脚本 | `scripts/check.py` | 检查 `.md` 源稿与 `.docx` 成品 |
+| Word 模板 | `assets/交付文档模板.docx` | 有人要在 Word 里手工写 |
+| 示例 | `examples/` | 想看一份完整源稿与项目配置长什么样 |
 
 脚本用 `uv run` 执行，依赖写在脚本头里，会自动装。没有 uv 时先 `pip install python-docx pyyaml pymupdf` 再用 `python` 执行。目录页码回填、PDF 与页面图片需要本机装有 LibreOffice（`soffice` 命令），没装时 Word 照常生成，目录页码留给 Word 打开时更新。
 
@@ -41,15 +43,15 @@ description: 按《软件项目交付文档格式规范》编写、生成、检�
    - 图先画好并导出成 PNG（规范第 4 章），源稿里不放 mermaid。
 4. **查源稿。** 写的过程中随时跑，改到没有错误：
    ```bash
-   uv run "${CLAUDE_SKILL_DIR}/scripts/check.py" 源稿.md --word
+   uv run <技能目录>/scripts/check.py 源稿.md --word
    ```
 5. **生成。** 成品文件名由脚本按「项目代号_文档名_V版本.docx」起，不要手工改名：
    ```bash
-   uv run "${CLAUDE_SKILL_DIR}/scripts/build_docx.py" 源稿.md --pdf --png /tmp/pages
+   uv run <技能目录>/scripts/build_docx.py 源稿.md --pdf --png /tmp/pages
    ```
 6. **查成品。** 错误须为 0，提示逐条看过：
    ```bash
-   uv run "${CLAUDE_SKILL_DIR}/scripts/check.py" 成品.docx
+   uv run <技能目录>/scripts/check.py 成品.docx
    ```
 7. **看版面。** 读几张页面图片：封面、目录、带表格的页、带图的页。重点看有没有孤零零的标题、被挤到下一页的图、太窄而折成很多行的列。列宽不合适时在表格上一行加 `<!-- widths: … -->`，图太大或太小时加 `<!-- width: … -->`，改完重新生成。
 
@@ -60,13 +62,13 @@ description: 按《软件项目交付文档格式规范》编写、生成、检�
 写法同上，区别只有三点：表题可以不写，可以用 mermaid 代码块，校验时不加 `--word`。
 
 ```bash
-uv run "${CLAUDE_SKILL_DIR}/scripts/check.py" 文档.md
+uv run <技能目录>/scripts/check.py 文档.md
 ```
 
 ## 三、检查或整改已有的 Word
 
 ```bash
-uv run "${CLAUDE_SKILL_DIR}/scripts/check.py" 文档.docx
+uv run <技能目录>/scripts/check.py 文档.docx
 ```
 
 逐条读结果。同一类问题会合并成一条并写明处数。整改的办法按来源分：
